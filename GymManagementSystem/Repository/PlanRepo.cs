@@ -26,7 +26,7 @@ namespace GymManagementSystem.Repository
 
         public async Task<int> UpdateAsync(CancellationToken ct = default)
         {
-            return await _dBContext.SaveChanges(ct);
+            return await _dBContext.SaveChangesAsync(ct);
         }
     }
 }
