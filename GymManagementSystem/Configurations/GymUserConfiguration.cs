@@ -17,7 +17,10 @@ namespace GymManagementSystem.Configurations
             builder.Property(x => x.DateOfBirth).IsRequired();
 
             builder.ComplexProperty(x => x.address);
-        }
+     
+    
+        
+    }
     }
  
 }

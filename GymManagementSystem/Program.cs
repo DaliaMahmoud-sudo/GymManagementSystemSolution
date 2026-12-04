@@ -2,6 +2,10 @@ using GymManagementSystem.Contexts;
 using GymManagementSystem.Repository;
 using GymManagementSystem.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using GymManagementSystem.Services;
+using GymManagementSystem.Services.Interfaces;
+using GymManagementSystem.Profiles;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +17,12 @@ builder.Services.AddDbContext<GymDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IPlanRepo, PlanRepo>();
 builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
+builder.Services.AddScoped<IPlanService, PlanService>();
+builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+builder.Services.AddScoped<IMemberService, MemberService>();
+
+
+builder.Services.AddAutoMapper(mapper=>mapper.AddProfile<MappingProfile>());
 
 var app = builder.Build();
 
