@@ -25,12 +25,40 @@ namespace GymManagementSystem.Profiles
                 .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.MembershipSubscriptions.FirstOrDefault().Plan.Name));
 
             CreateMap<MemberCreateViewModel, Member>()
-                .ForMember(dist => dist.address, opt => opt.MapFrom(src => new Address
+         .ForMember(dest => dest.Phone,
+             opt => opt.MapFrom(src => src.PhoneNumber))
+         .ForMember(dest => dest.DateOfBirth,
+             opt => opt.MapFrom(src => DateOnly.FromDateTime(src.DateOfBirth)))
+         .ForMember(dest => dest.address, opt => opt.MapFrom(src => new Address
+         {
+             BuildingNo = src.BuildingNo,
+             Street = src.Street,
+             City = src.City
+         }));
+            CreateMap<Member,MemberUpdateViewModel>()
+                .ForMember(dist => dist.BuildingNo, opt => opt.MapFrom(src => src.address.BuildingNo))
+                .ForMember(dist => dist.Street, opt => opt.MapFrom(src => src.address.Street))
+                .ForMember(dist => dist.City, opt => opt.MapFrom(src => src.address.City))
+                .ForMember(dist => dist.PhoneNumber, opt => opt.MapFrom(src => src.Phone))
+                   .ForMember(dest => dest.DateOfBirth,
+        opt => opt.MapFrom(src => src.DateOfBirth.ToDateTime(TimeOnly.MinValue)));
+
+
+            CreateMap<MemberUpdateViewModel, Member>()
+                .ForMember(dest => dest.Name, opt => opt.Ignore())
+                .ForMember(dest => dest.Phone,
+                    opt => opt.MapFrom(src => src.PhoneNumber))
+                .ForMember(dest => dest.DateOfBirth,
+                    opt => opt.MapFrom(src => DateOnly.FromDateTime(src.DateOfBirth)))
+                .ForMember(dest => dest.address, opt => opt.Ignore())
+                .AfterMap((src, dest) =>
                 {
-                    BuildingNo = src.BuildingNo,
-                    Street = src.Street,
-                    City = src.City
-                }));
+                    dest.address ??= new Address();
+                    dest.address.BuildingNo = src.BuildingNo;
+                    dest.address.Street = src.Street;
+                    dest.address.City = src.City;
+                });
+
 
 
         }

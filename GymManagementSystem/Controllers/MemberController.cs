@@ -52,5 +52,56 @@ namespace GymManagementSystem.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        public async Task<IActionResult> Edit(int id, CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+            if (member == null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction("Index");
+            }
+            return View(member);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit([FromRoute]int id, MemberUpdateViewModel memberUpdateViewModel, CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(memberUpdateViewModel);
+
+            var result = await _memberService.UpdateMemberAsync(id, memberUpdateViewModel, ct);
+            if (result == false)
+            {
+                ModelState.AddModelError("", "A Member cannot be updated");
+                return View(memberUpdateViewModel);
+            }
+            TempData["SuccessMessage"] = "Member Updated Successfully";
+            return RedirectToAction(nameof(Index));
+        }
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberByIdAsync(id, ct);
+            if (member == null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction("Index");
+            }
+            return View(member);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct)
+        {
+            var result = await _memberService.RemoveMemberAsync(id, ct);
+            if (!result)
+            {
+                TempData["ErrorMessage"] = "Member could not be deleted.";
+                return RedirectToAction("Index");
+            }
+            TempData["SuccessMessage"] = "Member deleted successfully.";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
