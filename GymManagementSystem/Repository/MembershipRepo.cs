@@ -14,6 +14,17 @@ namespace GymManagementSystem.Repository
         {
             _dBContext = dBContext;
         }
-     
+
+        public async Task<List<Memberships>> GetAllMembershipsWithMemberAndPlanAsync(Expression<Func<Memberships, bool>>? predicate = null, CancellationToken ct = default)
+        {
+            IQueryable<Memberships> query = _dBContext.Memberships.AsNoTracking()
+                .Include(m => m.Member)
+                .Include(m => m.Plan);
+            if(predicate != null)
+            {
+                query = query.Where(predicate);
+            }
+            return await query.OrderBy(m => m.StartDate).ToListAsync(ct); 
+        }
     }
 }

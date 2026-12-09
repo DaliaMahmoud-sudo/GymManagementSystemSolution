@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using GymManagementSystem.Entities;
 using GymManagementSystem.ViewModel.Member;
+using GymManagementSystem.ViewModel.Membership;
 
 namespace GymManagementSystem.Profiles
 {
@@ -9,6 +10,7 @@ namespace GymManagementSystem.Profiles
         public MappingProfile()
         {
             MapMember();
+            MapMembership();
         }
         private void MapMember()
         {
@@ -59,8 +61,22 @@ namespace GymManagementSystem.Profiles
                     dest.address.City = src.City;
                 });
 
+         
 
 
+
+        }
+
+
+        private void MapMembership()
+        {
+            CreateMap<Memberships, MembershipViewModel>()
+                .ForMember(dest => dest.MemberId, opt => opt.MapFrom(src => src.MemberId))
+                .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+                .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+                .ForMember(dest => dest.StartDate, opt => opt.MapFrom(src => src.StartDate))
+                .ForMember(dest => dest.EndDate, opt => opt.MapFrom(src => src.EndDate))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.status.ToString()));
         }
     }
 }

@@ -22,6 +22,7 @@ builder.Services.AddScoped<IPlanService, PlanService>();
 builder.Services.AddScoped<IMemberRepo, MemberRepo>();
 builder.Services.AddScoped<IMemberService, MemberService>();
 builder.Services.AddScoped(typeof(IGenericRepo<>), typeof(GenericRepo<>));
+builder.Services.AddScoped<IMembershipService, MembershipService>();
 
 
 builder.Services.AddAutoMapper(mapper=>mapper.AddProfile<MappingProfile>());
